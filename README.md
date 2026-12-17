@@ -70,7 +70,6 @@ WeatherHelper/
 │       └── oled.c / gui.c / spi_screen.c   # SH1106 驱动（SPI0）
 ├── platform/                   # SDK 侧改动说明与补丁
 ├── tools/gen_font.py           # TTF → 12x12 点阵 → C 数组
-├── docs/verify.md              # 实测记录与踩坑
 └── README.md
 ```
 
