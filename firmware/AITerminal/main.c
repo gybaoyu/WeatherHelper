@@ -233,7 +233,7 @@ static void toggle_fan_auto(unsigned long now)
     show_page(now);
 }
 
-static void do_query(const char *reason)
+static void do_query(const char *reason, int jump)
 {
     int presence;
     int ret;
@@ -262,7 +262,9 @@ static void do_query(const char *reason)
     board_motor_set((g_fan_auto && g_last_res.fan) ? 1 : 0);
     board_led_set((strcmp(g_last_res.led, "off") != 0) ? 1 : 0);
 
-    g_page = PAGE_ANSWER;
+    if (jump) {
+        g_page = PAGE_ANSWER;
+    }
     g_next_page_ms = now_ms() + PAGE_SWITCH_MS;
     g_next_auto_ms = now_ms() + AUTO_QUERY_MS;
     show_page(now_ms());
@@ -305,8 +307,13 @@ static void station_task(void *arg)
     /* 拉一次深圳天气（顺便用响应头校时） */
     weather_refresh();
 
-    /* 上电先请求一次建议（手动/自动之外的一次初始化） */
-    do_query("boot");
+    /* 上电先请求一次建议（不跳页，界面从第 1 页“操作说明”开始轮播） */
+    g_page = PAGE_INDOOR;
+    g_next_page_ms = now_ms() + PAGE_SWITCH_MS;
+    do_query("boot", 0);
+    g_page = PAGE_INDOOR;
+    g_next_page_ms = now_ms() + PAGE_SWITCH_MS;
+    show_page(now_ms());
 
     now = now_ms();
     last_sensor = now;
@@ -335,14 +342,14 @@ static void station_task(void *arg)
         if (g_single_pending && (now - g_last_press_ms) >= DOUBLE_CLICK_MS) {
             g_single_pending = 0;
             g_last_press_ms = 0;
-            do_query("button");
+            do_query("button", 1);
             last_sensor = now_ms();
             now = now_ms();
         }
 
         /* 每 30 分钟自动请求一次建议 */
         if (now >= g_next_auto_ms) {
-            do_query("auto");
+            do_query("auto", 1);
             last_sensor = now_ms();
             now = now_ms();
         }
