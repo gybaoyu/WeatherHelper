@@ -120,7 +120,7 @@ static void show_page(unsigned long now)
 
     if (g_page == PAGE_INDOOR) {
         if (g_sensor_ok) {
-            snprintf(l1, sizeof(l1), "%.1f℃ 湿度%.0f%%", g_temp, g_hum);
+            snprintf(l1, sizeof(l1), "室内 %.1f℃ 湿度%.0f%%", g_temp, g_hum);
             ui_text_utf8_center(8, l1);
         } else {
             ui_text_utf8_center(8, "温湿度未连接");
@@ -156,14 +156,12 @@ static void show_page(unsigned long now)
         }
     } else {
         if (g_have_answer) {
-            for (i = 0; i < g_last_res.line_count && i < 3; i++) {
+            int max_line = (now < g_toast_until) ? 3 : 4;
+            for (i = 0; i < g_last_res.line_count && i < max_line; i++) {
                 ui_text_utf8_center(8 + i * 14, g_last_res.lines[i]);
             }
             if (now < g_toast_until) {
                 ui_text_utf8_center(50, g_toast);
-            } else {
-                snprintf(l4, sizeof(l4), "更新于%02d:%02d", g_answer_hh, g_answer_mm);
-                ui_text_utf8_center(50, l4);
             }
         } else {
             ui_text_utf8_center(8, "还没有AI建议");
