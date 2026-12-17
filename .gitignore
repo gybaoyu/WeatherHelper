@@ -1,0 +1,14 @@
+# 本地密钥（不进仓库）
+config.h
+_api_key*
+# 构建产物
+*.bin
+*.o
+*.d
+out/
+# 编辑器
+.vscode/
+.idea/
+# 日志
+*.log
+__pycache__/

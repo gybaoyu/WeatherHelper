@@ -1,0 +1,38 @@
+static_library("AITerminal") {
+    sources = [
+        "main.c",
+        "src/oled.c",
+        "src/gui.c",
+        "src/spi_screen.c",
+        "src/ui.c",
+        "src/font12.c",
+        "src/sht30.c",
+        "src/board_io.c",
+        "src/net_wifi.c",
+        "src/net_https.c",
+        "src/llm.c",
+        "src/clock.c",
+        "src/weather.c",
+        "../iot_hardware_hals/src/hal_iot_i2c_ex.c",
+    ]
+
+    include_dirs = [
+        "include",
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/kal/cmsis",
+        "//foundation/communication/wifi_lite/interfaces/wifiservice",
+        "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/lwip_sack/include",
+        "//base/iot_hardware/peripheral/interfaces/kits",
+        "//applications/sample/wifi-iot/app/iot_hardware_hals/include",
+        "//third_party/cJSON",
+        "//device/hisilicon/hispark_pegasus/sdk_liteos/include",
+        "//device/hisilicon/hispark_pegasus/sdk_liteos/third_party/mbedtls/include",
+    ]
+
+    cflags = [
+        "-Wno-unused-variable",
+        "-Wno-unused-but-set-variable",
+        "-Wno-unused-function",
+        "-Wno-unused-parameter",
+    ]
+}

@@ -1,0 +1,5 @@
+--- a/device/hisilicon/hispark_pegasus/sdk_liteos/app/wifiiot_app/src/app_main.c
++++ b/device/hisilicon/hispark_pegasus/sdk_liteos/app/wifiiot_app/src/app_main.c
+@@ -71,7 +71,7 @@
+-#define APP_INIT_EVENT_NUM  4
++#define APP_INIT_EVENT_NUM  16
